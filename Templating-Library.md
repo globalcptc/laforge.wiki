@@ -1,0 +1,307 @@
+- [Templating Library](#templating-library)
+- [Fuctions](#fuctions)
+	- ["hclstring"](#hclstring)
+	- ["N"](#n)
+	- ["UnsafeAtoi"](#unsafeatoi)
+	- ["Decr"](#decr)
+	- ["ToUpper"](#toupper)
+	- ["Contains"](#contains)
+	- ["HasPrefix"](#hasprefix)
+	- ["HasSuffix"](#hassuffix)
+	- ["Join"](#join)
+	- ["Replace"](#replace)
+	- ["Repeat"](#repeat)
+	- ["Split"](#split)
+	- ["Title"](#title)
+	- ["ToLower"](#tolower)
+	- ["ToSnake"](#tosnake)
+	- ["ToScreamingSnake"](#toscreamingsnake)
+	- ["ToKebab"](#tokebab)
+	- ["ToScreamingKebab"](#toscreamingkebab)
+	- ["ToDelimited"](#todelimited)
+	- ["ToScreamingDelimited"](#toscreamingdelimited)
+	- ["ToCamel"](#tocamel)
+	- ["ToLowerCamel"](#tolowercamel)
+	- ["Incr"](#incr)
+	- ["CalcIP"](#calcip)
+	- ["TagEquals"](#tagequals)
+	- ["Octet"](#octet)
+	- ["Base"](#base)
+- [Variables](#variables)
+	- [Build](#build)
+	- [Competition](#competition)
+	- [Environment](#environment)
+	- [Host](#host)
+	- [DNS](#dns)
+	- [DNSRecords](#dnsrecords)
+	- [IncludedNetworks](#includednetworks)
+	- [Network](#network)
+	- [Script](#script)
+	- [Team](#team)
+	- [Identities](#identities)
+	- [ProvisionedNetwork](#provisionednetwork)
+	- [ProvisionedHost](#provisionedhost)
+	- [ProvisioningStep](#provisioningstep)
+	- [AgentSlug](#agentslug)
+
+
+## Templating Library
+
+Laforge Uses GoLang's
+Laforge Has some custom Template Variables and Functions available to be used in creating scripts in addition to what you can normally do with the library.
+
+## Fuctions
+
+### "hclstring"
+Parameter: `s` String
+It is a template function that renders a safe HCLv2 string from `s`
+
+### "N"
+Parameter: `n` Integer
+N returns a slice of `n` 0-sized elements, suitable for ranging over.
+
+### "UnsafeAtoi"
+Parameter: `s` String
+UnsafeAtoi will convert the string `s` to an integer and return -1 if it cannot convert the string to an integer.
+
+### "Decr"
+Parameter: `n` Integer
+Decreases `n` by 1 non-destructively and returns the result
+
+### "ToUpper"
+Parameter: `s` String
+Converts `s` to an all Upper Case string
+
+### "Contains"
+Parameter: `s` String, `substring` String
+Returns True or False if `substring` is in `s`
+
+### "HasPrefix"
+Parameter: `s` String, `prefix` String
+Returns True or False if `s` has the defined `prefix`
+
+### "HasSuffix"
+Parameter: `s` String, `suffix` String
+Returns True or False if `s` has the defined `suffix`
+
+### "Join"
+Parameter: `elems`
+Takes `elems` which is an array of strings and combines it into 1 string with the elements separated with `sep`
+
+### "Replace"
+Parameter: `s` string, `old_string` string, `new_string` string, `n` int
+Replaces instances of `old_string` in `s` with `new_string` `n` number of times.
+If `n` is < 0 then all occurrences will be replaced
+
+### "Repeat"
+Parameter: `s` string, `n` int
+Returns a string with `s` repeated `n` times
+
+### "Split"
+Parameter: `s` string, `sep` string
+Returns an array of strings from `s` with the elements separated by `sep`
+
+### "Title"
+Parameter: `s` String
+Converts `s` to a Title cased string
+
+### "ToLower"
+Parameter: `s` String
+Converts `s` to an all Lower Case string
+
+### "ToSnake"
+Parameter: `s` String
+Converts `s` to Snake cased string
+
+### "ToScreamingSnake"
+Parameter: `s` String
+Converts `s` to an all Upper Case Snake cased string
+
+### "ToKebab"
+Parameter: `s` String
+Converts `s` to a Kebab cased string
+
+### "ToScreamingKebab"
+Parameter: `s` String
+Converts `s` to an all Upper Case Kebab cased string
+
+### "ToDelimited"
+Parameter: `s` string, `delimiter` uint8
+Converts `s` to a string delimited by `delimiter`
+
+### "ToScreamingDelimited"
+Parameter: `s` string, `delimiter` uint8, `ignore` uint8, `screaming` bool
+Converts `s` to a string delimited by `delimiter` that does not modify the `ignore` character and is converted to all uppercase if `screaming` is true
+
+### "ToCamel"
+Parameter: `s` String
+Converts `s` to a Camel cased string
+
+### "ToLowerCamel"
+Parameter: `s` String
+Converts `s` to a Lower Case, Camel cased string
+
+### "Incr"
+Parameter: `n` Integer
+Increases `n` by 1 non-destructively and returns the result
+
+### "CalcIP"
+Parameter: `subnet` string, `lastOctect` int
+Returns the IP of a `subnet` plus the `lastOctect` as a string
+
+### "TagEquals"
+Parameter: `h`
+Takes a host object `h` and returns True or False if it contains the tag `tag` and if the value of that tag is `value` 
+
+### "Octet"
+Parameter: `n`
+Returns the Last Octect of the CIDR defined for the `n` network
+
+### "Base"
+Parameter: `path` string
+Returns the Base of the specified `path`
+
+## Variables
+
+### Build
+`revision`
+- Type: Int
+- Description: The version number of this Build for the Environment
+
+`environment_revision`
+- Type: Int
+- Description: The Environment Revision this build is built off of
+
+
+### Competition
+`hcl_id`
+- Type: String
+- Description: The HCL ID of the Competition Object in the LaForge Config
+
+`root_password`
+- Type: String
+- Description: The Default Password for Boxes in the Competition
+
+`config`
+- Type: map[string]string
+- Description: A map of configuration Key-Value Pairs
+- Optional
+
+`tags`
+- Type: map[string]string
+- Description: A map of tag Key-Value Pairs
+- Optional
+
+
+### Environment
+`hcl_id`
+- Type: String
+- Description: The HCL ID of the Enviroment Object in the LaForge Config
+
+`competition_id`
+- Type: String
+- Description: The HCL ID of the Competition Object for this Enviroment
+
+`name`
+- Type: String
+- Description: The Name of the Enviroment
+
+`description`
+- Type: String
+- Description: The Description of the Enviroment
+
+`builder`
+- Type: String
+- Description: The Builder that will be Used for this Enviroment
+
+`team_count`
+- Type: Int
+- Description: The amount of teams to build this envrioment
+
+`revision`
+- Type: Int
+- Description: The version number of this Enviroment. Basically the amount of times this enviroment was loaded.
+
+`admin_cidrs`
+- Type: []string
+- Description: The CIDRs that have full port access to VDI Boxes
+
+`exposed_vdi_ports`
+- Type: []string
+- Description: The ports that are accessable by everyone for the VDI Boxes
+
+`config`
+- Type: map[string]string
+- Description: A map of configuration Key-Value Pairs
+- Optional
+
+`tags`
+- Type: map[string]string
+- Description: A map of tag Key-Value Pairs
+- Optional
+
+### Host
+`hcl_id`
+- Type: String
+- Description: The HCL ID of the Enviroment Object in the LaForge Config
+
+`hostname`
+- Type: String
+- Description: The first part if the Hostname for this host
+
+`description`
+- Type: String
+- Description: The Description of the Host
+- Optional
+
+`OS`
+- Type: String
+- Description: The OS of the Host
+
+`last_octet`
+- Type: Int
+- Description: The last octet of the host in the network it's apart of
+
+`instance_size`
+- Type: String
+- Description: The size of the Host
+
+`allow_mac_changes`
+- Type: Bool
+- Description: Needed for VM Stuff
+- Optional
+
+`exposed_tcp_ports`
+- Type: []string
+- Description: The TCP Ports that the Host will expose
+- Optional
+
+`exposed_udp_ports`
+- Type: []string
+- Description: The UDP Port that the Host will expose
+- Optional
+
+`override_password`
+- Type: String
+- Description: The Defult Password for the Host if set
+- Optional
+
+`vars`
+- Type: map[string]string
+- Description:  A map of vars Key-Value Pairs
+- Optional
+
+`user_groups`
+- Type: []string
+- Description: A list of user groups for the host
+- Optional
+
+`provision_steps`
+- Type: []string
+- Description: A list of Provision Steps using their HCL IDs
+- Optional
+
+`tags`
+- Type: map[string]string
+- Description:  A Tag of configuration Key-Value Pairs
+- Optional
