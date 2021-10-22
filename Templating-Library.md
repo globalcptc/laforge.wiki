@@ -1,208 +1,149 @@
-- [Templating Library](#templating-library)
-- [Fuctions](#fuctions)
-  - ["hclstring"](#hclstring)
-  - ["N"](#n)
-  - ["UnsafeAtoi"](#unsafeatoi)
-  - ["Decr"](#decr)
-  - ["ToUpper"](#toupper)
-  - ["Contains"](#contains)
-  - ["HasPrefix"](#hasprefix)
-  - ["HasSuffix"](#hassuffix)
-  - ["Join"](#join)
-  - ["Replace"](#replace)
-  - ["Repeat"](#repeat)
-  - ["Split"](#split)
-  - ["Title"](#title)
-  - ["ToLower"](#tolower)
-  - ["ToSnake"](#tosnake)
-  - ["ToScreamingSnake"](#toscreamingsnake)
-  - ["ToKebab"](#tokebab)
-  - ["ToScreamingKebab"](#toscreamingkebab)
-  - ["ToDelimited"](#todelimited)
-  - ["ToScreamingDelimited"](#toscreamingdelimited)
-  - ["ToCamel"](#tocamel)
-  - ["ToLowerCamel"](#tolowercamel)
-  - ["Incr"](#incr)
-  - ["CalcIP"](#calcip)
-  - ["TagEquals"](#tagequals)
-  - ["Octet"](#octet)
-  - ["Base"](#base)
-- [Variables](#variables)
-  - [Build](#build)
-  - [Competition](#competition)
-  - [Environment](#environment)
-  - [DNS](#dns)
-  - [DNSRecords (List of DNSRecords)](#dnsrecords-list-of-dnsrecords)
-  - [Host](#host)
-  - [IncludedNetworks (List of IncludedNetworks)](#includednetworks-list-of-includednetworks)
-  - [Network](#network)
-  - [Script](#script)
-  - [Team](#team)
-  - [Identities (List of Identity)](#identities-list-of-identity)
-  - [ProvisionedNetwork](#provisionednetwork)
-  - [ProvisionedHost](#provisionedhost)
-  - [ProvisioningStep](#provisioningstep)
-  - [AgentSlug](#agentslug)
-- [AgentCommands](#agentcommands)
-  - [DEFAULT](#default)
-  - [DELETE](#delete)
-  - [REBOOT](#reboot)
-  - [EXTRACT](#extract)
-  - [DOWNLOAD](#download)
-  - [CREATEUSER](#createuser)
-  - [CREATEUSERPASS](#createuserpass)
-  - [ADDTOGROUP](#addtogroup)
-  - [EXECUTE](#execute)
-  - [VALIDATE](#validate)
-  - [CHANGEPERMS](#changeperms)
-  - [APPENDFILE](#appendfile)
-
-## Templating Library
+# Templating Library
 
 Laforge Uses GoLang's
 Laforge Has some custom Template Variables and Functions available to be used in creating scripts in addition to what you can normally do with the library.
 
-## Fuctions
+# Fuctions
 
-### "hclstring"
+## "hclstring"
 
 Parameter: `s` String
 It is a template function that renders a safe HCLv2 string from `s`
 
-### "N"
+## "N"
 
 Parameter: `n` Integer
 N returns a slice of `n` 0-sized elements, suitable for ranging over.
 
-### "UnsafeAtoi"
+## "UnsafeAtoi"
 
 Parameter: `s` String
 UnsafeAtoi will convert the string `s` to an integer and return -1 if it cannot convert the string to an integer.
 
-### "Decr"
+## "Decr"
 
 Parameter: `n` Integer
 Decreases `n` by 1 non-destructively and returns the result
 
-### "ToUpper"
+## "ToUpper"
 
 Parameter: `s` String
 Converts `s` to an all Upper Case string
 
-### "Contains"
+## "Contains"
 
 Parameter: `s` String, `substring` String
 Returns True or False if `substring` is in `s`
 
-### "HasPrefix"
+## "HasPrefix"
 
 Parameter: `s` String, `prefix` String
 Returns True or False if `s` has the defined `prefix`
 
-### "HasSuffix"
+## "HasSuffix"
 
 Parameter: `s` String, `suffix` String
 Returns True or False if `s` has the defined `suffix`
 
-### "Join"
+## "Join"
 
 Parameter: `elems`
 Takes `elems` which is an array of strings and combines it into 1 string with the elements separated with `sep`
 
-### "Replace"
+## "Replace"
 
 Parameter: `s` string, `old_string` string, `new_string` string, `n` int
 Replaces instances of `old_string` in `s` with `new_string` `n` number of times.
 If `n` is < 0 then all occurrences will be replaced
 
-### "Repeat"
+## "Repeat"
 
 Parameter: `s` string, `n` int
 Returns a string with `s` repeated `n` times
 
-### "Split"
+## "Split"
 
 Parameter: `s` string, `sep` string
 Returns an array of strings from `s` with the elements separated by `sep`
 
-### "Title"
+## "Title"
 
 Parameter: `s` String
 Converts `s` to a Title cased string
 
-### "ToLower"
+## "ToLower"
 
 Parameter: `s` String
 Converts `s` to an all Lower Case string
 
-### "ToSnake"
+## "ToSnake"
 
 Parameter: `s` String
 Converts `s` to Snake cased string
 
-### "ToScreamingSnake"
+## "ToScreamingSnake"
 
 Parameter: `s` String
 Converts `s` to an all Upper Case Snake cased string
 
-### "ToKebab"
+## "ToKebab"
 
 Parameter: `s` String
 Converts `s` to a Kebab cased string
 
-### "ToScreamingKebab"
+## "ToScreamingKebab"
 
 Parameter: `s` String
 Converts `s` to an all Upper Case Kebab cased string
 
-### "ToDelimited"
+## "ToDelimited"
 
 Parameter: `s` string, `delimiter` uint8
 Converts `s` to a string delimited by `delimiter`
 
-### "ToScreamingDelimited"
+## "ToScreamingDelimited"
 
 Parameter: `s` string, `delimiter` uint8, `ignore` uint8, `screaming` bool
 Converts `s` to a string delimited by `delimiter` that does not modify the `ignore` character and is converted to all uppercase if `screaming` is true
 
-### "ToCamel"
+## "ToCamel"
 
 Parameter: `s` String
 Converts `s` to a Camel cased string
 
-### "ToLowerCamel"
+## "ToLowerCamel"
 
 Parameter: `s` String
 Converts `s` to a Lower Case, Camel cased string
 
-### "Incr"
+## "Incr"
 
 Parameter: `n` Integer
 Increases `n` by 1 non-destructively and returns the result
 
-### "CalcIP"
+## "CalcIP"
 
 Parameter: `subnet` string, `lastOctect` int
 Returns the IP of a `subnet` plus the `lastOctect` as a string
 
-### "TagEquals"
+## "TagEquals"
 
 Parameter: `h`
 Takes a host object `h` and returns True or False if it contains the tag `tag` and if the value of that tag is `value`
 
-### "Octet"
+## "Octet"
 
 Parameter: `n`
 Returns the Last Octect of the CIDR defined for the `n` network
 
-### "Base"
+## "Base"
 
 Parameter: `path` string
 Returns the Base of the specified `path`
 
-## Variables
+# Variables
 
-### Build
+## Build
 
 `revision`
 
@@ -214,7 +155,7 @@ Returns the Base of the specified `path`
 - Type: Int
 - Description: The Environment Revision this build is built off of
 
-### Competition
+## Competition
 
 `hcl_id`
 
@@ -238,7 +179,7 @@ Returns the Base of the specified `path`
 - Description: A map of tag Key-Value Pairs
 - Optional
 
-### Environment
+## Environment
 
 `hcl_id`
 
@@ -297,7 +238,7 @@ Returns the Base of the specified `path`
 - Description: A map of tag Key-Value Pairs
 - Optional
 
-### DNS
+## DNS
 
 `hcl_id`
 
@@ -331,7 +272,7 @@ Returns the Base of the specified `path`
 - Description: A map of configuration Key-Value Pairs
 - Optional
 
-### DNSRecords (List of DNSRecords)
+## DNSRecords (List of DNSRecords)
 
 `hcl_id`
 
@@ -376,7 +317,7 @@ Returns the Base of the specified `path`
 - Description: A Tag of configuration Key-Value Pairs
 - Optional
 
-### Host
+## Host
 
 `hcl_id`
 
@@ -457,7 +398,7 @@ Returns the Base of the specified `path`
 - Description: A Tag of configuration Key-Value Pairs
 - Optional
 
-### IncludedNetworks (List of IncludedNetworks)
+## IncludedNetworks (List of IncludedNetworks)
 
 `name`
 
@@ -480,7 +421,7 @@ Returns the Base of the specified `path`
 - Description: See Below
 
 
-### Network
+## Network
 
 `hcl_id`
 
@@ -515,7 +456,7 @@ Returns the Base of the specified `path`
 - Description: A Tag of configuration Key-Value Pairs
 - Optional
 
-### Script
+## Script
 
 `hcl_id`
 
@@ -596,7 +537,7 @@ Returns the Base of the specified `path`
 - Description: A Tag of configuration Key-Value Pairs
 - Optional
 
-### Team
+## Team
 
 `cooldown`
 
@@ -609,7 +550,7 @@ Returns the Base of the specified `path`
 - Description: A map of vars Key-Value Pairs
 - `gateway_public_ip` is the key to get the public IP for the team, if it exists
 
-### Identities (List of Identity)
+## Identities (List of Identity)
 
 `hcl_id`
 
@@ -660,7 +601,7 @@ Returns the Base of the specified `path`
 - Description: A Tag of configuration Key-Value Pairs
 - Optional
 
-### ProvisionedNetwork
+## ProvisionedNetwork
 
 `name`
 
@@ -672,7 +613,7 @@ Returns the Base of the specified `path`
 - Type: String
 - Description: Provisioned Network Name
 
-### ProvisionedHost
+## ProvisionedHost
 
 `subnet_ip`
 
@@ -684,7 +625,7 @@ Returns the Base of the specified `path`
 - Type: Enum
 - Values: DNS
   
-### ProvisioningStep
+## ProvisioningStep
 
 `type`
 
@@ -702,72 +643,72 @@ Returns the Base of the specified `path`
 - Type: Int
 - Description: The order in which the ProvisioningStep is sent
 
-### AgentSlug
+## AgentSlug
 
 - Type: String
 - Description: The Slug to get the Agent
 
-## AgentCommands
+# AgentCommands
 
-### DEFAULT
+## DEFAULT
 - Don't Touch Does Nothing
 
-### DELETE
+## DELETE
 - Arg1
   - Folder/File Path
 
-### REBOOT
+## REBOOT
 - No Args, will just reboot the box
 
-### EXTRACT
+## EXTRACT
 - Arg1
   - Filepath of archive
 - Arg2
   - Path to unarchive 
 
-### DOWNLOAD
+## DOWNLOAD
 - Arg1
   - Filepath to save contents to
 - Arg2
   - URL to download contents from 
 
-### CREATEUSER
+## CREATEUSER
 - Arg1
   - User's username
 - Arg2
   - User's password
 
-### CREATEUSERPASS
+## CREATEUSERPASS
 - Arg1
   - User's username
 - Arg2
   - User's password
 
-### ADDTOGROUP
+## ADDTOGROUP
 - Arg1
   - Group Name
 - Arg2
   - User Name
   
-### EXECUTE
+## EXECUTE
 - Arg1
   - Command or Script Name
 - ArgX
   - Argements for the above commands
 
-### VALIDATE
+## VALIDATE
 - Arg1
   - Filepath
 - Arg2
   - File md5sum
 
-### CHANGEPERMS
+## CHANGEPERMS
 - Arg1
   - Folder/File Path
 - Arg2
   - Unix Permission Bits. EX: 0755
 
-### APPENDFILE
+## APPENDFILE
 - Arg1
   - File Path
 - Arg2
