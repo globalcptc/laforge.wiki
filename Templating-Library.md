@@ -414,9 +414,9 @@ Returns the Base of the specified `path`
 
 ### EXTRACT
 - Arg1
-  - Command or Script Name
-- ArgX
-  - Argements for the above commands
+  - Filepath of archive
+- Arg2
+  - Path to unarchive 
 
 ### DOWNLOAD
 - Arg1
@@ -443,6 +443,10 @@ Returns the Base of the specified `path`
   - User Name
   
 ### EXECUTE
+- Arg1
+  - Command or Script Name
+- ArgX
+  - Argements for the above commands
 
 ### VALIDATE
 - Arg1
