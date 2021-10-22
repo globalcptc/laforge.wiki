@@ -31,14 +31,14 @@
   - [Build](#build)
   - [Competition](#competition)
   - [Environment](#environment)
-  - [Host](#host)
   - [DNS](#dns)
-  - [DNSRecords](#dnsrecords)
-  - [IncludedNetworks](#includednetworks)
+  - [DNSRecords (List of DNSRecords)](#dnsrecords-list-of-dnsrecords)
+  - [Host](#host)
+  - [IncludedNetworks (List of IncludedNetworks)](#includednetworks-list-of-includednetworks)
   - [Network](#network)
   - [Script](#script)
   - [Team](#team)
-  - [Identities](#identities)
+  - [Identities (List of Identity)](#identities-list-of-identity)
   - [ProvisionedNetwork](#provisionednetwork)
   - [ProvisionedHost](#provisionedhost)
   - [ProvisioningStep](#provisioningstep)
@@ -297,6 +297,85 @@ Returns the Base of the specified `path`
 - Description: A map of tag Key-Value Pairs
 - Optional
 
+### DNS
+
+`hcl_id`
+
+- Type: String
+- Description: The HCL ID of the DNS Object in the LaForge Config
+
+`type`
+
+- Type: String
+- Description: The type of DNS server, EX: "bind"
+
+`root_domain`
+
+- Type: String
+- Description: The root domain of the DNS server
+
+`dns_servers`
+
+- Type: []string
+- Description: A List of DNS Servers for this DNS Object  
+  
+`ntp_servers`
+
+- Type: []string
+- Description: A List of NTP Servers for this DNS Object  
+- Optional
+
+`config`
+
+- Type: map[string]string
+- Description: A map of configuration Key-Value Pairs
+- Optional
+
+### DNSRecords (List of DNSRecords)
+
+`hcl_id`
+
+- Type: String
+- Description: The HCL ID of the DNSRecords Object in the LaForge Config
+
+`name`
+
+- Type: String
+- Description: 
+
+`values`
+
+- Type: []string
+- Description: 
+- Optional
+
+`type`
+
+- Type: string
+- Description:   
+
+`zone`
+
+- Type: string
+- Description:   
+
+`vars`
+
+- Type: map[string]string
+- Description: A map of vars Key-Value Pairs
+- Optional
+
+`disabled`
+
+- Type: bool
+- Description: 
+
+`tags`
+
+- Type: map[string]string
+- Description: A Tag of configuration Key-Value Pairs
+- Optional
+
 ### Host
 
 `hcl_id`
@@ -378,27 +457,255 @@ Returns the Base of the specified `path`
 - Description: A Tag of configuration Key-Value Pairs
 - Optional
 
-### DNS
+### IncludedNetworks (List of IncludedNetworks)
 
-### DNSRecords
+`name`
 
-### IncludedNetworks
+- Type: String
+- Description: Network HCL ID
+
+`hosts`
+
+- Type: []String
+- Description: List of Host HCL IDs
+  
+`Edges.IncludedNetworkToHost`
+
+- Type: Host
+- Description: See Above
+  
+`Edges.IncludedNetworkToNetwork`
+
+- Type: Network
+- Description: See Below
+
 
 ### Network
 
+`hcl_id`
+
+- Type: String
+- Description: The HCL ID of the Network Object in the LaForge Config
+
+`name`
+
+- Type: String
+- Description: Network Name
+
+`cidr`
+
+- Type: String
+- Description: Network Name
+
+`vdi_visible`
+
+- Type: bool
+- Description: If the network is visable for the VDI
+- Optional
+
+`vars`
+
+- Type: map[string]string
+- Description: A map of vars Key-Value Pairs
+- Optional
+
+`tags`
+
+- Type: map[string]string
+- Description: A Tag of configuration Key-Value Pairs
+- Optional
+
 ### Script
+
+`hcl_id`
+
+- Type: String
+- Description: The HCL ID of the Script Object in the LaForge Config
+
+`name`
+
+- Type: String
+- Description: Script Name
+
+`language`
+
+- Type: String
+- Description: either something like `shell` or `powershell`
+
+`description`
+
+- Type: String
+- Description: Description of the script
+- Optional
+
+`source_type`
+
+- Type: string
+- Description: Should be `local` probably
+
+`source`
+
+- Type: string
+- Description: Path to the `script` in the repo according to where this config file is
+
+`cooldown`
+
+- Type: Int
+- Description: 
+- Optional
+
+`timeout`
+
+- Type: Int
+- Description: 
+- Optional
+
+`ignore_errors`
+
+- Type: bool
+- Description: 
+- Optional
+
+`args`
+
+- Type: []string
+- Description: Args for script
+- Optional
+
+`disabled`
+
+- Type: bool
+- Description: 
+- Optional
+
+`vars`
+
+- Type: map[string]string
+- Description: A map of vars Key-Value Pairs
+- Optional
+
+`abs_path`
+
+- Type: string
+- Description: Absolute path for script on the build box
+- Optional
+
+`tags`
+
+- Type: map[string]string
+- Description: A Tag of configuration Key-Value Pairs
+- Optional
 
 ### Team
 
-### Identities
+`cooldown`
+
+- Type: Int
+- Description: Team Number
+
+`vars`
+
+- Type: map[string]string
+- Description: A map of vars Key-Value Pairs
+- `gateway_public_ip` is the key to get the public IP for the team, if it exists
+
+### Identities (List of Identity)
+
+`hcl_id`
+
+- Type: String
+- Description: The HCL ID of the Identity Object in the LaForge Config
+
+`first_name`
+
+- Type: String
+- Description:
+  
+`last_name`
+
+- Type: String
+- Description:
+  
+`email`
+
+- Type: String
+- Description:
+  
+`password`
+
+- Type: String
+- Description:
+
+`description`
+
+- Type: String
+- Description:
+- Optional
+
+`avatar_file`
+
+- Type: String
+- Description:
+- Optional
+
+`vars`
+
+- Type: map[string]string
+- Description: A map of vars Key-Value Pairs
+- Optional
+
+`tags`
+
+- Type: map[string]string
+- Description: A Tag of configuration Key-Value Pairs
+- Optional
 
 ### ProvisionedNetwork
 
+`name`
+
+- Type: String
+- Description: Provisioned Network Name
+
+`cidr`
+
+- Type: String
+- Description: Provisioned Network Name
+
 ### ProvisionedHost
 
+`subnet_ip`
+
+- Type: String
+- Description: IP of the Deployed Host
+
+`addon_type`
+
+- Type: Enum
+- Values: DNS
+  
 ### ProvisioningStep
 
+`type`
+
+- Type: Enum
+- Values: 
+  - `Script`  
+  - `Command`
+  - `DNSRecord`
+  - `FileDelete`
+  - `FileDownload`
+  - `FileExtract`
+
+`step_number`
+
+- Type: Int
+- Description: The order in which the ProvisioningStep is sent
+
 ### AgentSlug
+
+- Type: String
+- Description: The Slug to get the Agent
 
 ## AgentCommands
 
