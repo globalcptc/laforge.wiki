@@ -16,7 +16,7 @@
 - Arg2
   - Path to unarchive 
 
-### DOWNLOAD
+## DOWNLOAD
 - Arg1
   - Filepath to save contents to
 - Arg2
@@ -28,13 +28,13 @@
 - Arg2
   - User's password
 
-### CREATEUSERPASS
+## CREATEUSERPASS
 - Arg1
   - User's username
 - Arg2
   - User's password
 
-### ADDTOGROUP
+## ADDTOGROUP
 - Arg1
   - Group Name
 - Arg2
@@ -46,19 +46,19 @@
 - ArgX
   - Argements for the above commands
 
-### VALIDATE
+## VALIDATE
 - Arg1
   - Filepath
 - Arg2
   - File md5sum
 
-### CHANGEPERMS
+## CHANGEPERMS
 - Arg1
   - Folder/File Path
 - Arg2
   - Unix Permission Bits. EX: 0755
 
-### APPENDFILE
+## APPENDFILE
 - Arg1
   - File Path
 - Arg2
