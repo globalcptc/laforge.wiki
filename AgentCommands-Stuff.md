@@ -22,7 +22,7 @@
 - Arg2
   - URL to download contents from 
 
-### CREATEUSER
+## CREATEUSER
 - Arg1
   - User's username
 - Arg2
@@ -40,7 +40,7 @@
 - Arg2
   - User Name
   
-### EXECUTE
+## EXECUTE
 - Arg1
   - Command or Script Name
 - ArgX
